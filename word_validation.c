@@ -2,62 +2,43 @@
 #include <stdlib.h>
 #include <string.h>
 
-int wordValidation(char *input, char *scramble){
+int wordValidation(char input[], char scramble[]){
     //make copies of strings instead of altering them directly
-    //check 3rd letter in scramble for inclusion (D)
+    //check 3rd index in scramble for inclusion (D)
 
     int ilen = strlen(input);
     int slen = strlen(scramble);
-    char temp;
+//    char *temp;
+//    temp = scramble[0];
 
     printf("%d\n", ilen);
     printf("%d\n", slen);
 
-    //need to sort both strings first using double loop
-    //sorting input word
-    for (int i=0; i < ilen-1; i++){
-        for (int j=i+1; j < ilen; j++){
-            if (*(input+j) < *(input+i)){
-                temp = *(input+i);
-                *(input+i) = *(input+j);
-                *(input+j) = temp;
-            }
-        }
-    }
-
     printf("%s\n", input);
-
-    //sorting scramble
-    for (int i=0; i < slen; i++){
-        for (int j=i+1; j < slen; j++){
-            if (*(scramble+j) < *(scramble+i)){
-                temp = *(scramble+i);
-                *(scramble+i) = *(scramble+j);
-                *(scramble+j) = temp;
-            }
-        }
-    }
-
     printf("%s\n", scramble);
-
-    //next, we need to check word against scramble to see if it's valid
-    for (int i=0; i<slen; i++){
-        for (int j=0; j<ilen; j++){
-            if (*(input+j) != *(scramble+j)){
-                printf("no match found!");
-                return 0;
-            }
+//    printf("%s\n", temp);
+    
+    //checks word against scramble to ensure all chars in input are in scramble
+    for (int i=0; i<ilen; i++){ 
+        if (strchr(scramble, input[i]) == NULL){
+            printf("No match found!");
+            return 0;
         }
     }
 
-    //check for correct letter
+    //check that center pentagon is present in the word
+    if (strchr(input, scramble[slen/2]) == NULL){
+        printf("Center letter not present!");
+        return 0;
+    }
+
     //dictionary check should be added next
 
     //if all checks passed, return ilen
     printf("match found!");
     return ilen;
 
-    //if (strcmp(*(input+i),*(scramble+j) == 0){
+    //if (strcmp(input[i],scramble[j] == 0){
                 
     //            return 0;
     //        }
@@ -72,12 +53,12 @@ int wordValidation(char *input, char *scramble){
 }
 
 int main(){
-    static char input[] = "ello";
-    static char scramble[] = "olel";
+    static char input[] = "lean";
+    static char scramble[] = "naiegzl";
     char *p;
     p=input;
     char *s;
     s=scramble;
 
-    wordValidation(p,s);
+    wordValidation(input,scramble);
 }
