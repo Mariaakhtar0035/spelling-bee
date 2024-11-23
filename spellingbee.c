@@ -1,17 +1,25 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "inputs.h"
+#include <time.h>
 
 /** main
  *
  */
 int main(int argc, char *argv) {
 
-    // A char array with current game's letters should be created in this format. Delete this line when random letter generator is implemented.
-    char letters[7] = {'A', 'B', 'C', 'D', 'E', 'F', 'G'};
+    // Seed the random number generator 
+    srand(time(NULL));
+
+    // Array to hold random letters
+    char *letter_array[5];
+
+    generate_letters(letter_array, 5); 
     
     //processArgs(argc, argv);
     homeScreen();
+
+    return 0;
     
 }
 
