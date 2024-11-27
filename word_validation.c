@@ -2,6 +2,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+/** wordvalidation: checks if word is valid and is made up of only letters in scramble
+ *  input: user inputted string, character scramble string
+ *  returns: int value of the amount of points gained from the users guess
+ */
+ 
 int wordValidation(char input[], char scramble[]){
     //takes in char arrays and returns point value given to player for the word they entered
     //if word is invalid, returns 0 
@@ -10,6 +15,7 @@ int wordValidation(char input[], char scramble[]){
 
     int ilen = strlen(input);
     int slen = strlen(scramble);
+    int valid = 0;
 
     //print statements for testing - delete later
     printf("%d\n", ilen);
@@ -32,16 +38,36 @@ int wordValidation(char input[], char scramble[]){
         return 0;
     }
 
-    //if all checks passed, return ilen
-    printf("match found!");
-    return ilen;
+    //dictionary check
+    FILE *dict_file = fopen("./valid_words.txt", "r");
+    if (dict_file == NULL){ 
+        return NULL;
+    }
 
-    //dictionary check should be added next
+    char word[1000];
+    while (fgets(word, sizeof(word), dict_file) != NULL) {
+        word[strcspn(word, "\r\n")] = 0; //must disinclude carriage return and newline from word before comparing
+        if (strcmp(input,word) == 0){
+            valid = 1;
+            break;
+        }
+    }
+
+    //if all checks passed, return ilen
+    if (valid == 1){
+        printf("match found!"); //just for testing
+        return ilen;
+    }
+
+    else{
+        printf("word not in dictionary!");
+        return 0;
+    }
 }
 
 int main(){
-    static char input[] = "lean";
-    static char scramble[] = "naiegzl";
+    static char input[] = "page";
+    static char scramble[] = "aoepgdy";
     //char *p;
     //p=input;
     //char *s;
