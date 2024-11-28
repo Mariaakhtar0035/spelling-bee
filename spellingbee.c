@@ -47,7 +47,7 @@ int playGame(char *letter_array) {
         }
         else{
             // adding the word to array
-            addGuess(word, numWords, allGuesses);
+            addGuess(word, numWords, &allGuesses);
             numWords ++;
 
             int valid = wordValidation(word, letter_array);
@@ -81,10 +81,22 @@ int checkForFlags(char *word) {
     return 0;           // if no flags raised
 }
 
-void addGuess(char *word, int numWords, char **arr) {
-    arr = realloc(arr, (numWords + 1) * sizeof(char *));
-    arr[numWords] = malloc(strlen(word) + 1);
-    strcpy(arr[numWords], word);
+void addGuess(char *word, int numWords, char ***arr) {
+    // Reallocate memory for the array of guesses
+    *arr = realloc(*arr, (numWords + 1) * sizeof(char *));
+    if (*arr == NULL) {
+        fprintf(stderr, "Memory allocation failed.\n");
+        exit(EXIT_FAILURE);
+    }
+
+
+    // Allocate memory for the new word and copy it
+    (*arr)[numWords] = malloc(strlen(word) + 1);
+    if ((*arr)[numWords] == NULL) {
+        fprintf(stderr, "Memory allocation failed for word.\n");
+        exit(EXIT_FAILURE);
+    }
+    strcpy((*arr)[numWords], word);
 }
 
 int checkRepInput(char *word, int numWords, char **arr) {

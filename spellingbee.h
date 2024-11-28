@@ -15,7 +15,7 @@ char *getGuess();
 int playGame(char *);
 int checkForFlags(char *);
 int checkRepInput(char *, int, char **);
-void addGuess(char *, int, char **);
+void addGuess(char *, int, char ***);
 
 // Functions from letter_generation.c
 void generate_letters(char *);
