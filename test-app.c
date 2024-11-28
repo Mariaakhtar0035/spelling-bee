@@ -74,7 +74,7 @@ char *getGuess() {
     static int callCount = 0;
     char *mockGuesses[] = {
         "raid", "tire", "tire", "rude", "d", 
-        "vd", "--help", "q", "--rules", "q", "--end"
+        "vd", "--help", "q", "--rules", "q", "hi", "hey", "hello", "goodbye"
     };
     return mockGuesses[callCount++];
 }

@@ -22,7 +22,7 @@ void printBoard(char *letters, int *attempts, int *score) {
  */
 void gameOver(int *score) {
     printf("GAME OVER!");
-    printf("Final Score: %d\n", *score);
+    printf("\tFinal Score: %d\n", *score);
 }
 
 /* homeScreen

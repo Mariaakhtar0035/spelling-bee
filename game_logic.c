@@ -21,10 +21,10 @@ int playGame(char *letter_array) {
         // if (flagResult == 1) {
         //     continue;
         // }
-        if (flagResult == 2) {         // end the game
-            return EXIT_SUCCESS;
-        }
-        else if (checkRepInput(word, numWords, allGuesses) == 1) {               // checking if repeated input
+        // if (flagResult == 2) {         // end the game
+        //     return EXIT_SUCCESS;
+        // }
+        if (checkRepInput(word, numWords, allGuesses) == 1) {               // checking if repeated input
             printf("You already inputted this word. \n\n");
         }
         else{
@@ -56,10 +56,10 @@ int checkForFlags(char *word) {
         printRules();
         return 0;
     }
-    else if(strcmp(word, "--end") == 0) {
-        printf("goodbye.\n");
-        return 2;                                               // means to end the game completely
-    }
+    // else if(strcmp(word, "--end") == 0) {
+    //     printf("goodbye.\n");
+    //     return 2;                                               // means to end the game completely
+    // }
     return 0;           // if no flags raised
 }
 
