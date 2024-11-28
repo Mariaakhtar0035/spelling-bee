@@ -80,6 +80,14 @@ int test_game_logic() {
     check_pass(result, 1);
 }
 
+int test_interface() {
+    printf("\nTesting Interface...\n");
+    int result; 
+    char letter_array[] = "aurited";
+    result = homeScreen(letter_array);
+    check_pass(result, 1);
+    }
+
 char *getGuess() {
     static int callCount = 0;
     char *mockGuesses[] = {
@@ -89,13 +97,20 @@ char *getGuess() {
     return mockGuesses[callCount++];
 }
 
-
+char *getInput() {
+    static int callCount = 0;
+    char *mockInputs[] = {
+        "1", "the", "quick", "brown", "fox", "jumped", "over", "a", "lazy", "dog", "fun", "yay", "2", "q", "3", "q", "4"
+            };
+    return mockInputs[callCount++];
+}
 
 int main() {
 
     test_generate_letters(); 
     test_word_validation();
     test_game_logic();
+    test_interface();
 
 
     return 0;
