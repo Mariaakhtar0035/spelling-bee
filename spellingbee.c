@@ -44,11 +44,11 @@ int playGame(char *letter_array) {
         else{
             int valid = wordValidation(word, letter_array);
             if(valid == 0) {
-                printf("not a valid guess\n");
+                printf("Not a valid guess :(\n\n");
             }
             else {
                 score += valid * 5;
-                printf("\t\tvalid guess %d\n", valid);
+                printf("Good guess!\n\n");
             }
             attempts --;
         }
