@@ -14,6 +14,8 @@ char *getGuess();
 // Functions from spellingbee.c
 int playGame(char *);
 int checkForFlags(char *);
+int checkRepInput(char *, int, char **);
+void addGuess(char *, int, char **);
 
 // Functions from letter_generation.c
 void generate_letters(char *);

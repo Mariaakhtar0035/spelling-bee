@@ -24,9 +24,10 @@ int main(int argc, char *argv[]) {
 
 // Description: User plays game with counter until game ends.
 int playGame(char *letter_array) {
-    // print the board
     int attempts = 10;
+    int numWords = 0;
     int score = 0;
+    char **allGuesses = malloc(sizeof(char *));
 
     while(attempts > 0) {     
         printBoard(letter_array, &attempts, &score);
@@ -38,10 +39,17 @@ int playGame(char *letter_array) {
         if (flagResult == 1) {
             continue;
         }
-        if (flagResult == 2) {         // end the game
+        else if (flagResult == 2) {         // end the game
             return EXIT_SUCCESS;
         }
+        else if (checkRepInput(word, numWords, allGuesses) == 1) {               // checking if repeated input
+            printf("You already inputted this word. \n\n");
+        }
         else{
+            // adding the word to array
+            addGuess(word, numWords, allGuesses);
+            numWords ++;
+
             int valid = wordValidation(word, letter_array);
             if(valid == 0) {
                 printf("Not a valid guess :(\n\n");
@@ -71,4 +79,19 @@ int checkForFlags(char *word) {
         return 2;                                               // means to end the game completely
     }
     return 0;           // if no flags raised
+}
+
+void addGuess(char *word, int numWords, char **arr) {
+    arr = realloc(arr, (numWords + 1) * sizeof(char *));
+    arr[numWords] = malloc(strlen(word) + 1);
+    strcpy(arr[numWords], word);
+}
+
+int checkRepInput(char *word, int numWords, char **arr) {
+    for(int i = 0; i < numWords; i ++) {
+        if(strcmp(arr[i], word) == 0) {
+            return 1;
+        }
+    }
+    return 0;
 }
