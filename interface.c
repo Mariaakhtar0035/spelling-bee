@@ -8,9 +8,31 @@
  * Prints the game board.
  * *letters - A character array containing the 7 letters to be printed on the board.
  */
-void printBoard(char *letters) {
+void printBoard(char *letters, int *attempts, int *score) {
+    printf("S P E L L I N G   B E E");
+    printf("Tries Remaining: %d\t Score: %d\n\n", *attempts, *score);
     printf("    __\n __/%c \\__\n/%c \\__/%c \\\n\\__/%c \\__/\n/%c \\__/%c \\\n\\__/%c \\__/\n   \\__/\n",
     letters[0], letters[1], letters[2], letters[3], letters[4], letters[5], letters[6]);
+}
+
+/** getGuess
+ * 
+ * Get a guess from the user and return it as a char pointer
+ */
+char *getGuess() {
+    printf("Make a guess: \n>>");
+    char *guess;
+    scanf("%s" guess);
+    return guess; 
+}
+
+/** gameOver
+ *
+ * Prints the game over interface. 
+ */
+void gameOver() {
+    printf("GAME OVER!");
+    printf("Final Score: %d", score);
 }
 
 /* homeScreen
@@ -26,8 +48,8 @@ int homeScreen() {
 
     // Process input
     if (strcmp(input, "1") == 0) {
-        // Play Game
-    }
+        //Play Game
+    } 
     else if (strcmp(input, "2") == 0) {
         // High Scores
     }
@@ -45,7 +67,6 @@ int homeScreen() {
     else {
         puts("Invalid input. Try again.");
     }
-
 }
 
 /** printHome
