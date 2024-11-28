@@ -16,6 +16,7 @@ int wordValidation(char input[], char scramble[]){
     int ilen = strlen(input);
     int slen = strlen(scramble);
     int valid = 0;
+    int minlen = 4;
 
     //print statements for testing - delete later
     //printf("%d\n", ilen);
@@ -23,6 +24,10 @@ int wordValidation(char input[], char scramble[]){
 
     //printf("%s\n", input);
     //printf("%s\n", scramble);
+
+    if (ilen < minlen){
+        return 0;
+    }
 
     //checks word against scramble to ensure all chars in input are in scramble
     for (int i=0; i<ilen; i++){ 
