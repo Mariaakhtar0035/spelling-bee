@@ -15,9 +15,7 @@ int main(int argc, char *argv[]) {
     generate_letters(letter_array);
 
     printf("Random word: %s\n", letter_array); // for testing
-    //generate_letters(letter_array, 5); 
     
-    //processArgs(argc, argv);
     homeScreen(letter_array);
 
     return 0;
@@ -29,36 +27,48 @@ int playGame(char *letter_array) {
     // print the board
     int attempts = 10;
     int score = 0;
-    char word[10];
 
-    while(attempts > 0) {
-        // printBoard(char *score, int &attempts);
-        printf("\nCounter: %d\t", attempts);              // debug
-        printf("Enter a word: \n\t\t>>");
-        scanf("%s", word);
-        if (strcmp(word, "--help") == 0) {
-            help();
+    while(attempts > 0) {     
+        printBoard(letter_array, &attempts, &score);
+        char *word;
+        word = getGuess();
+
+        // checking if input is --help, --rules, or --end
+        int flagResult = checkForFlags(word);
+        if (flagResult == 1) {
+            continue;
         }
-        else if(strcmp(word, "--rules") == 0) {
-            printRules();
-        }
-        else if(strcmp(word, "--end") == 0) {
-            printf("You ended the game. goodbye \n");
+        if (flagResult == 2) {         // end the game
             return EXIT_SUCCESS;
         }
-        else if(strlen(word) == 0) {
-            printf("You didn't type anything. Try again.\n");
-        }
-        else {                                                          // valid input
-            while(strlen(word) == 0) {
-                printf("you didn't type anything. Try again.\n\t\t");
-                scanf("%s", word);
+        else{
+            int valid = wordValidation(word, letter_array);
+            if(valid == 0) {
+                printf("not a valid guess\n");
             }
-            wordValidation(word, letter_array);
-
+            else {
+                score += valid * 5;
+                printf("\t\tvalid guess %d\n", valid);
+            }
+            attempts --;
         }
-        attempts --;
     }
-    printf("you're done\n");
+    gameOver(&score);
     return EXIT_SUCCESS;
+}
+
+int checkForFlags(char *word) {
+    if (strcmp(word, "--help") == 0) {
+        help();
+        return 1;
+    }
+    else if(strcmp(word, "--rules") == 0) {
+        printRules();
+        return 1;
+    }
+    else if(strcmp(word, "--end") == 0) {
+        printf("goodbye.\n");
+        return 2;                                               // means to end the game completely
+    }
+    return 0;           // if no flags raised
 }

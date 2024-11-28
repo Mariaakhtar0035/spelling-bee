@@ -18,23 +18,23 @@ int wordValidation(char input[], char scramble[]){
     int valid = 0;
 
     //print statements for testing - delete later
-    printf("%d\n", ilen);
-    printf("%d\n", slen);
+    //printf("%d\n", ilen);
+    //printf("%d\n", slen);
 
-    printf("%s\n", input);
-    printf("%s\n", scramble);
+    //printf("%s\n", input);
+    //printf("%s\n", scramble);
 
     //checks word against scramble to ensure all chars in input are in scramble
     for (int i=0; i<ilen; i++){ 
         if (strchr(scramble, input[i]) == NULL){
-            printf("No match found!");
+            //printf("No match found!");
             return 0;
         }
     }
 
     //check that center pentagon is present in the word
     if (strchr(input, scramble[slen/2]) == NULL){
-        printf("Center letter not present!");
+        //printf("Center letter not present!");
         return 0;
     }
 
@@ -55,12 +55,12 @@ int wordValidation(char input[], char scramble[]){
 
     //if all checks passed, return ilen
     if (valid == 1){
-        printf("match found!"); //just for testing
+        //printf("match found!"); //just for testing
         return ilen;
     }
 
     else{
-        printf("word not in dictionary!");
+        //printf("word not in dictionary!");
         return 0;
     }
 }
