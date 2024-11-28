@@ -7,9 +7,12 @@ void printHome();
 int homeScreen(char *);
 void printRules();
 void help();
+void gameOver(int *);
+char *getGuess();
 
 // Functions from spellingbee.c
 int playGame(char *);
+int checkForFlags(char *);
 
 // Functions from letter_generation.c
 void generate_letters(char *);

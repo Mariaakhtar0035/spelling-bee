@@ -10,7 +10,7 @@
  */
 void printBoard(char *letters, int *attempts, int *score) {
     printf("S P E L L I N G   B E E");
-    printf("Tries Remaining: %d\t Score: %d\n\n", *attempts, *score);
+    printf("\t\tTries Remaining: %d\t Score: %d\n\n", *attempts, *score);
     printf("    __\n __/%c \\__\n/%c \\__/%c \\\n\\__/%c \\__/\n/%c \\__/%c \\\n\\__/%c \\__/\n   \\__/\n",
     letters[0], letters[1], letters[2], letters[3], letters[4], letters[5], letters[6]);
 }
@@ -22,7 +22,7 @@ void printBoard(char *letters, int *attempts, int *score) {
 char *getGuess() {
     printf("Make a guess: \n>>");
     char *guess;
-    scanf("%s" guess);
+    scanf("%s", guess);
     return guess; 
 }
 
@@ -30,9 +30,9 @@ char *getGuess() {
  *
  * Prints the game over interface. 
  */
-void gameOver() {
-    printf("GAME OVER!");
-    printf("Final Score: %d", score);
+void gameOver(int *score) {
+    printf("\n\tGAME OVER!\t\t");
+    printf("Final Score: %d\n", *score);
 }
 
 /* homeScreen
@@ -49,6 +49,7 @@ int homeScreen(char *letter_array) {
     // Process input
     if (strcmp(input, "1") == 0) {
         //Play Game
+        playGame(letter_array);
     } 
     else if (strcmp(input, "2") == 0) {
         // High Scores
