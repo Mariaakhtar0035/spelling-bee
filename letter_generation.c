@@ -31,4 +31,3 @@ void generate_letters(char *letter_array) {
 
 }
 
-
