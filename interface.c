@@ -17,7 +17,7 @@ void printBoard(char *letters) {
  * 
  * Call functions to display home screen output. Recieve and process user input.
  */
-int homeScreen() {
+int homeScreen(char *letter_array) {
     printHome();
     printf(">> ");
     
@@ -27,6 +27,7 @@ int homeScreen() {
     // Process input
     if (strcmp(input, "1") == 0) {
         // Play Game
+        playGame(letter_array);
     }
     else if (strcmp(input, "2") == 0) {
         // High Scores
