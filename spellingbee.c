@@ -47,8 +47,8 @@ int playGame(char *letter_array) {
                 printf("not a valid guess\n");
             }
             else {
-                score += 10;
-                printf("valid guess\n");
+                score += valid * 5;
+                printf("\t\tvalid guess %d\n", valid);
             }
             attempts --;
         }
@@ -67,7 +67,7 @@ int checkForFlags(char *word) {
         return 1;
     }
     else if(strcmp(word, "--end") == 0) {
-        printf("You ended the game. goodbye \n");
+        printf("goodbye.\n");
         return 2;                                               // means to end the game completely
     }
     return 0;           // if no flags raised

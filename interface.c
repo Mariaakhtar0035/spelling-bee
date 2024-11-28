@@ -21,9 +21,9 @@ void printBoard(char *letters, int *attempts, int *score) {
  */
 char *getGuess() {
     printf("Make a guess: \n>>");
-    char *guess;
+    char *guess = malloc(100 * sizeof(char));
     scanf("%s", guess);
-    return guess; 
+    return guess;
 }
 
 /** gameOver
