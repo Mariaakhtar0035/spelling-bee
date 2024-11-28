@@ -73,13 +73,13 @@ int wordValidation(char input[], char scramble[]){
     }
 }
 
-int main(){
-    static char input[] = "page";
-    static char scramble[] = "aoepgdy";
-    //char *p;
-    //p=input;
-    //char *s;
-    //s=scramble;
+// int main(){
+//     static char input[] = "page";
+//     static char scramble[] = "aoepgdy";
+//     //char *p;
+//     //p=input;
+//     //char *s;
+//     //s=scramble;
 
-    wordValidation(input,scramble);
-}
+//     wordValidation(input,scramble);
+// }
