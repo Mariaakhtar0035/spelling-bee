@@ -6,6 +6,7 @@ void *printLogo();
 void printHome();
 int homeScreen(char *);
 void printRules();
+void highScores();
 void help();
 void gameOver(int *);
 char *getGuess();

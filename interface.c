@@ -10,7 +10,7 @@
  */
 void printBoard(char *letters, int *attempts, int *score) {
     printf("S P E L L I N G   B E E");
-    printf("\t\tTries Remaining: %d\t Score: %d\n\n", *attempts, *score);
+    printf("\t\t\nTries Remaining: %d\t Score: %d\n\n", *attempts, *score);
     printf("    __\n __/%c \\__\n/%c \\__/%c \\\n\\__/%c \\__/\n/%c \\__/%c \\\n\\__/%c \\__/\n   \\__/\n",
     letters[0], letters[1], letters[2], letters[3], letters[4], letters[5], letters[6]);
 }
@@ -53,6 +53,7 @@ int homeScreen(char *letter_array) {
     } 
     else if (strcmp(input, "2") == 0) {
         // High Scores
+        highScores();
     }
     else if (strcmp(input, "3") == 0) {
         // Read Rules
@@ -149,13 +150,11 @@ void help() {
         puts("Example: [1] PLAY GAME - Press 1 > Enter to start the game.");
         puts("[q] QUIT");
 
-        printf("\n\nOPTIONS: \n");
+        printf("\n\nOPTIONS:");
         printf("\nOptions can be entered with the initial command ./spellingbee or in any dialog box during gameplay.");
         printf("\n\t--help - Display this text. Press q to exit.");
         printf("\n\t--rules - Display the rules of the game. Press q to exit.");
         printf("\n\t--end - Quit the game.");
-
-        scanf("%s", input);
 
         printf("\n\nEXAMPLE USAGE: \n");
         puts("./spellingbee \t - launches the game homescreen");
