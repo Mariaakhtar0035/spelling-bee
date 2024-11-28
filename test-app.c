@@ -39,14 +39,24 @@ int test_generate_letters() {
 void test_word_validation() {
     char scramble[] = "aurited"; // Example scramble
     char validWord[] = "diet";   // Example valid word
+    char empty[] = ""; // Empty string
+    char nonsense[] = "ttttddddaaaaeeeiii" // Words in the scramble, but not a word
     char invalidWord[] = "xyz";  // Word with letters not in scramble
     char noCenter[] = "read";    // Word missing the center letter ('i')
+    char wrongLetters[] = "cool" // Valid word but doesn't include letters in scramble
     char dictionaryWord[] = "bed"; // Word present in valid_words.txt (must match an entry)
+
 
     int result;
 
      // Test valid word
     result = wordValidation(validWord, scramble);
+    check_pass(result);
+
+    result = wordValidation(empty, scramble);
+    check_pass(result);
+    
+    result = wordValidation(nonsense, scramble);
     check_pass(result);
 
     result = wordValidation(invalidWord, scramble);
@@ -55,12 +65,18 @@ void test_word_validation() {
     result = wordValidation(noCenter, scramble);
     check_pass(result);
 
+    result = wrongLetters(wrongLetters, scramble);
+    check_pass(result);
+
     result = wordValidation(dictionaryWord, scramble);
     check_pass(result);
 
     
 }
 
+void test_interface() {
+
+}
 
 
 int main() {
