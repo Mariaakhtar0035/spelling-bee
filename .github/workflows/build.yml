@@ -10,5 +10,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: convert executable
+      - name: spellingbee executable
         run: make spellingbee
+
+      - name: unit testing
+        run: |
+         make test 
+         ./test > test_results.txt; gcov test-game_logic.c > game_logic_coverage.txt ; gcov test-letter_generation.c > letter_generation_coverage.txt
+
+      - name: Upload spellingbee executable
+        uses: actions/upload-artifact@v4
+        with:
+           name: Spellingbee executable
+           path: ./spellingbee
+
+      - name: upload test results 
+        uses: actions/upload-artifact@v4 
+        with:
+            name: Test Results 
+            path: ./test_results.txt
+
+      - name: upload game logic coverage report 
+        uses: actions/upload-artifact@v4 
+        with:
+            name: Main Coverage Report 
+            path: ./game_logic_coverage.txt
+
+      - name: upload letter generation coverage report 
+        uses: actions/upload-artifact@v4 
+        with:
+            name: Letter Generation Coverage Report 
+            path: ./letter_generation_coverage.txt
+
+      - name: upload letter generation coverage report 
+        uses: actions/upload-artifact@v4 
+        with:
+            name: Word Validation Coverage Report 
+            path: ./word_validation_coverage.txt
