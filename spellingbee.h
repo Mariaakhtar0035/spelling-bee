@@ -1,16 +1,15 @@
 #include <stdlib.h>
 #include <stdio.h>
 
-int processArgs(int argc, char *argv);
 void printBoard();
 void *printLogo();
 void printHome();
-int homeScreen();
+int homeScreen(char *);
 void printRules();
 void help();
 
 // Functions from spellingbee.c
-int processArgs(int, char *);
+int playGame(char *);
 
 // Functions from letter_generation.c
 void generate_letters(char *);

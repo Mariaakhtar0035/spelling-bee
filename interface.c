@@ -39,7 +39,7 @@ void gameOver() {
  * 
  * Call functions to display home screen output. Recieve and process user input.
  */
-int homeScreen() {
+int homeScreen(char *letter_array) {
     printHome();
     printf(">> ");
     
