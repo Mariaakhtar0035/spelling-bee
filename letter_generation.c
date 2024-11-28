@@ -19,6 +19,7 @@ void generate_letters(char *letter_array) {
 
     int line = 0;
     while (line < MAX_LINES && fgets(data[line], MAX_LEN, file) != NULL) {
+      data[line][strcspn(data[line], "\n")] = '\0';
         line++;
     }
     fclose(file);

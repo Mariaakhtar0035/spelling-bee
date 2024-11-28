@@ -33,14 +33,14 @@ int wordValidation(char input[], char scramble[]){
     for (int i=0; i<ilen; i++){ 
         if (strchr(scramble, input[i]) == NULL){
             //printf("No match found!");
-            return 0;
+            return 1;
         }
     }
 
     //check that center pentagon is present in the word
     if (strchr(input, scramble[slen/2-1]) == NULL){
         //printf("Center letter not present!");
-        return 0;
+        return 1;
     }
 
     //dictionary check

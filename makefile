@@ -1,2 +1,16 @@
 spellingbee: spellingbee.c interface.c letter_generation.c word_validation.c spellingbee.h
 	gcc -o spellingbee spellingbee.c interface.c letter_generation.c word_validation.c
+
+test: test-app.c interface.c letter_generation.c word_validation.c spellingbee.h
+	gcc -o test test-app.c interface.c letter_generation.c word_validation.c
+
+
+
+
+
+
+# test: spellingbee.c interface.c letter_generation.c word_validation.c
+# 		gcc -o test --coverage spellingbee.c interface.c letter_generation.c word_validation.c
+
+# clean: 
+# 		rm -f *o *.gcda *.gcno *.gcov test
