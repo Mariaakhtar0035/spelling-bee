@@ -3,6 +3,7 @@
 #include <string.h>
 #include "spellingbee.h"
 
+
 /** printBoard
  *
  * Prints the game board.
@@ -167,3 +168,4 @@ void help() {
         scanf("%s", input);
     }
 }
+
