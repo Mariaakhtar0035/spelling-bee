@@ -20,9 +20,12 @@ void printBoard(char *letters, int *attempts, int *score) {
  * Get a guess from the user and return it as a char pointer
  */
 char *getGuess() {
-    printf("Make a guess: \n>>");
+    printf("Enter a word: \n>>");
     char *guess = malloc(100 * sizeof(char));
-    scanf("%s", guess);
+    if (scanf("%s", guess) != 1) {
+        printf("\ngoodbye :)\n");
+        exit (EXIT_SUCCESS);
+    }
     return guess; 
 }
 
