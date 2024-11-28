@@ -31,23 +31,25 @@ void gameOver(int *score) {
  */
 int homeScreen(char *letter_array) {
     printHome();
-    printf(">> ");
     
-    char input[10];
-    scanf("%s", input);
+    char *input;
+        input = getInput();
 
     // Process input
     if (strcmp(input, "1") == 0) {
         //Play Game
         playGame(letter_array);
+        homeScreen(letter_array);
     } 
     else if (strcmp(input, "2") == 0) {
         // High Scores
         highScores();
+        homeScreen(letter_array);
     }
     else if (strcmp(input, "3") == 0) {
         // Read Rules
-        printRules();        
+        printRules();    
+        homeScreen(letter_array);    
     }
     else if (strcmp(input, "4") == 0) {
         // Quit
@@ -105,7 +107,7 @@ void printRules() {
         puts("Score as many points as possible within your limited attempts.");
         printf("\n [q] QUIT\n>>");
         
-        word = getGuess();
+        word = getInput();
     }
    
 }
@@ -153,7 +155,7 @@ void help() {
 
         printf("\n\n[q] QUIT\n>>");
 
-        word = getGuess();
+        word = getInput();
 
     }
 }

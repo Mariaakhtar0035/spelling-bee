@@ -17,3 +17,13 @@ char *getGuess() {
     }
     return guess; 
 }
+
+char *getInput() {
+    printf(">>");
+    char *guess = malloc(100 * sizeof(char));
+    if (scanf("%s", guess) != 1) {
+        printf("\ngoodbye :)\n");
+        exit (EXIT_SUCCESS);
+    }
+    return guess; 
+}

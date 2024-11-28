@@ -16,7 +16,7 @@ int playGame(char *letter_array) {
         char *word;
         word = getGuess();
 
-        // checking if input is --help or --rules
+        // checking if input is --help, --rules
         int flagResult = checkForFlags(word);
     
         if (checkRepInput(word, numWords, allGuesses) == 1) {               // checking if repeated input

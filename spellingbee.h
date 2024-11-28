@@ -10,6 +10,7 @@ void highScores();
 void help();
 void gameOver(int *);
 char *getGuess();
+char *getInput();
 
 // Functions from spellingbee.c
 int playGame(char *);

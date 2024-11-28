@@ -89,11 +89,6 @@ char *getGuess() {
     return mockGuesses[callCount++];
 }
 
-void test_interface() {
-
-}
-
-
 
 
 int main() {
