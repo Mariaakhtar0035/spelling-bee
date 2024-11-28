@@ -16,7 +16,7 @@ jobs:
       - name: unit testing
         run: |
          make test 
-         ./test > test_results.txt; gcov test-game_logic.c > game_logic_coverage.txt ; gcov test-letter_generation.c > letter_generation_coverage.txt
+         ./test > test_results.txt; gcov test-game_logic.c > game_logic_coverage.txt ; gcov test-letter_generation.c > letter_generation_coverage.txt ; gcov test-word_validation.c > word_validation_coverage.txt
 
       - name: Upload spellingbee executable
         uses: actions/upload-artifact@v4
@@ -42,7 +42,7 @@ jobs:
             name: Letter Generation Coverage Report 
             path: ./letter_generation_coverage.txt
 
-      - name: upload letter generation coverage report 
+      - name: upload word validation coverage report 
         uses: actions/upload-artifact@v4 
         with:
             name: Word Validation Coverage Report 
