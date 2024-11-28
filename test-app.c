@@ -62,15 +62,35 @@ void test_word_validation() {
     
 }
 
+int test_game_logic() {
+
+    int result; 
+    char letter_array[] = "aurited";
+    result = playGame(letter_array);
+    check_pass(result);
+}
+
+char *getGuess() {
+    static int callCount = 0;
+    char *mockGuesses[] = {
+        "raid", "tire", "tire", "rude", "d", 
+        "vd", "--help", "q", "--rules", "q", "--end"
+    };
+    return mockGuesses[callCount++];
+}
+
 void test_interface() {
 
 }
 
 
+
+
 int main() {
 
-    test_generate_letters(); // Run the test
+    test_generate_letters(); 
     test_word_validation();
+    test_game_logic();
 
 
     return 0;

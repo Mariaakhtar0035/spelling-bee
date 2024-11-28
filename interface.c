@@ -16,20 +16,6 @@ void printBoard(char *letters, int *attempts, int *score) {
     letters[0], letters[1], letters[2], letters[3], letters[4], letters[5], letters[6]);
 }
 
-/** getGuess
- * 
- * Get a guess from the user and return it as a char pointer
- */
-char *getGuess() {
-    printf("Enter a word: \n>>");
-    char *guess = malloc(100 * sizeof(char));
-    if (scanf("%s", guess) != 1) {
-        printf("\ngoodbye :)\n");
-        exit (EXIT_SUCCESS);
-    }
-    return guess; 
-}
-
 /** gameOver
  *
  * Prints the game over interface. 
@@ -108,16 +94,18 @@ void *printLogo() {
  * Print the rules of the game. 
  */
 void printRules() {
-    char input[10];
-    
-    while(strcmp(input, "q") != 0) {
+    char *word;
+
+    while(strcmp(word, "q") != 0) {
+
         puts("When the game begins, letters are displayed on the screen in the honeycomb graphic.");
         puts("Try to make as many words as possible using ONLY the words provided.");
         puts("To enter a word, type it in the dialog box and press enter.");
         puts("All words MUST contain the center letter.");
         puts("Score as many points as possible within your limited attempts.");
         printf("\n [q] QUIT\n>>");
-        scanf("%s", input);
+        
+        word = getGuess();
     }
    
 }
@@ -142,9 +130,8 @@ void highScores() {
  * Print the help interface.
  */
 void help() {
-    char input[10];
-    
-    while(strcmp(input, "q") != 0) {
+    char *word;
+    while(strcmp(word, "q") != 0) {
         puts("Usage: spellingbee [OPTIONS]");
         puts("Play this word hunt game! Try to make as many words as possible with the letters given!");
         puts("Can you find a word that uses all the letters provided?");
@@ -165,7 +152,9 @@ void help() {
         puts("./spellingbee --rules \t - launches the game and displays the rules. ");
 
         printf("\n\n[q] QUIT\n>>");
-        scanf("%s", input);
+
+        word = getGuess();
+
     }
 }
 

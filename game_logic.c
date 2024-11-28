@@ -18,10 +18,10 @@ int playGame(char *letter_array) {
 
         // checking if input is --help, --rules, or --end
         int flagResult = checkForFlags(word);
-        if (flagResult == 1) {
-            continue;
-        }
-        else if (flagResult == 2) {         // end the game
+        // if (flagResult == 1) {
+        //     continue;
+        // }
+        if (flagResult == 2) {         // end the game
             return EXIT_SUCCESS;
         }
         else if (checkRepInput(word, numWords, allGuesses) == 1) {               // checking if repeated input
@@ -50,11 +50,11 @@ int playGame(char *letter_array) {
 int checkForFlags(char *word) {
     if (strcmp(word, "--help") == 0) {
         help();
-        return 1;
+        return 0;
     }
     else if(strcmp(word, "--rules") == 0) {
         printRules();
-        return 1;
+        return 0;
     }
     else if(strcmp(word, "--end") == 0) {
         printf("goodbye.\n");
@@ -66,17 +66,17 @@ int checkForFlags(char *word) {
 void addGuess(char *word, int numWords, char ***arr) {
      // Reallocate memory for the array of guesses
     *arr = realloc(*arr, (numWords + 1) * sizeof(char *));
-    if (*arr == NULL) {
-        fprintf(stderr, "Memory allocation failed.\n");
-        exit(EXIT_FAILURE);
-    }
+    // if (*arr == NULL) {
+    //     fprintf(stderr, "Memory allocation failed.\n");
+    //     exit(EXIT_FAILURE);
+    // }
 
     // Allocate memory for the new word and copy it
     (*arr)[numWords] = malloc(strlen(word) + 1);
-    if ((*arr)[numWords] == NULL) {
-        fprintf(stderr, "Memory allocation failed for word.\n");
-        exit(EXIT_FAILURE);
-    }
+    // if ((*arr)[numWords] == NULL) {
+    //     fprintf(stderr, "Memory allocation failed for word.\n");
+    //     exit(EXIT_FAILURE);
+    // }
     strcpy((*arr)[numWords], word);
 }
 
