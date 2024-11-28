@@ -5,23 +5,25 @@
 
 #define MAX_LEN 20
 
-int check_pass(int result) {
+int check_pass(int result, int number) {
     if (result == 1) {
-        printf("Test Failed\n");
+        printf("\nTest Case #%d Failed\n", number);
     }
     else {
-        printf("Test Passed\n");
+        printf("\nTest Case #%d Passed\n", number);
     }
 
 }
 
 int test_generate_letters() {
+
+    printf("\nTesting Generate Letters function...");
     int result;
 
     char letter_array[MAX_LEN]; // Array to hold the random letters
 
     result = generate_letters(letter_array);
-    check_pass(result);
+    check_pass(result, 1);
 }
 
 void test_word_validation() {
@@ -37,37 +39,45 @@ void test_word_validation() {
 
     int result;
 
+    printf("\nTesting Word Validation function...");
+
      // Test valid word
     result = wordValidation(validWord, scramble);
-    check_pass(result);
+    check_pass(result, 1);
 
+    // Test an empty string (should be invalid)
     result = wordValidation(empty, scramble);
-    check_pass(result);
+    check_pass(result, 2);
     
+    // Test a valid word that is not in the dictionary (should be invalid)
     result = wordValidation(nonsense, scramble);
-    check_pass(result);
+    check_pass(result, 3);
 
+    // Test invalid word 
     result = wordValidation(invalidWord, scramble);
-    check_pass(result);
+    check_pass(result, 4);
 
+    // Test a word that is missing the center letter 
     result = wordValidation(noCenter, scramble);
-    check_pass(result);
+    check_pass(result, 5);
 
+    // Test a valid but doesn't include letters in scramble
     result = wordValidation(wrongLetters, scramble);
-    check_pass(result);
+    check_pass(result, 6);
 
+    // Test a word in the dictionary but not valid 
     result = wordValidation(dictionaryWord, scramble);
-    check_pass(result);
+    check_pass(result, 7);
 
     
 }
 
 int test_game_logic() {
-
+    printf("\nTesting Game Logic function...");
     int result; 
     char letter_array[] = "aurited";
     result = playGame(letter_array);
-    check_pass(result);
+    check_pass(result, 1);
 }
 
 char *getGuess() {
