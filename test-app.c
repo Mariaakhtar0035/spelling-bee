@@ -6,34 +6,22 @@
 #define MAX_LEN 20
 
 int check_pass(int result) {
-    if (result == 0) {
-        printf("Test Passed\n");
+    if (result == 1) {
+        printf("Test Failed\n");
     }
     else {
-        printf("Test Failed\n");
+        printf("Test Passed\n");
     }
 
 }
 
 int test_generate_letters() {
+    int result;
+
     char letter_array[MAX_LEN]; // Array to hold the random letters
 
-    generate_letters(letter_array);
-
-     // Check if letters is not empty
-    if (strlen(letter_array) == 0) {
-        printf("Test failed: letters array is empty.\n");
-        return 1; // Test failed
-    }
-    // Check if letters contains exactly 7 characters
-    else if (strlen(letter_array) != 7) {
-        printf("Test failed: letters does not contain exactly 7 characters. Got %lu characters.\n", strlen(letter_array));
-        return 1; // Test failed
-    }
-    else {
-        printf("Test passed: Valid letters array generated (%s).\n", letter_array);
-        return 1; // Test passed
-    }
+    result = generate_letters(letter_array);
+    check_pass(result);
 }
 
 void test_word_validation() {

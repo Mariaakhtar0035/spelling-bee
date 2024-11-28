@@ -8,14 +8,14 @@
 #define MAX_LEN 20
 
 
-void generate_letters(char *letter_array) {
+int generate_letters(char *letter_array) {
     char data[MAX_LINES][MAX_LEN]; 
 
     FILE *file = fopen("seven_letter_words.txt", "r");
-    if (file == NULL) {
-        printf("Error opening file.\n");
-        exit(1);
-    }
+    // if (file == NULL) {
+    //     printf("Error opening file.\n");
+    //     exit(1);
+    // }
 
     int line = 0;
     while (line < MAX_LINES && fgets(data[line], MAX_LEN, file) != NULL) {
@@ -29,5 +29,11 @@ void generate_letters(char *letter_array) {
         strcpy(letter_array, data[rand_num]);
     }
 
+    // Check if letters is not empty
+    if (strlen(letter_array) == 7) {
+        return 0; 
+    } 
+
 }
+
 

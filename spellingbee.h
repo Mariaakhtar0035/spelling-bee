@@ -18,7 +18,7 @@ int checkRepInput(char *, int, char **);
 void addGuess(char *, int, char ***);
 
 // Functions from letter_generation.c
-void generate_letters(char *);
+int generate_letters(char *);
 
 // Functions from word_validation.c
 int wordValidation(char [], char []);

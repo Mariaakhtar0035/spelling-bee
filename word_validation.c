@@ -33,21 +33,21 @@ int wordValidation(char input[], char scramble[]){
     for (int i=0; i<ilen; i++){ 
         if (strchr(scramble, input[i]) == NULL){
             //printf("No match found!");
-            return 1;
+            return 0;
         }
     }
 
     //check that center pentagon is present in the word
     if (strchr(input, scramble[slen/2-1]) == NULL){
         //printf("Center letter not present!");
-        return 1;
+        return 0;
     }
 
     //dictionary check
     FILE *dict_file = fopen("./valid_words.txt", "r");
-    if (dict_file == NULL){ 
-        return EXIT_FAILURE;                                                        // ?
-    }
+    // if (dict_file == NULL){ 
+    //     return EXIT_FAILURE;                                                      
+    // }
 
     char word[1000];
     while (fgets(word, sizeof(word), dict_file) != NULL) {
@@ -64,19 +64,8 @@ int wordValidation(char input[], char scramble[]){
         return ilen;
     }
 
-    else{
-        //printf("word not in dictionary!");
-        return 0;
-    }
+    // else{
+    //     //printf("word not in dictionary!");
+    //     return 0;
+    // }
 }
-
-// int main(){
-//     static char input[] = "page";
-//     static char scramble[] = "aoepgdy";
-//     //char *p;
-//     //p=input;
-//     //char *s;
-//     //s=scramble;
-
-//     wordValidation(input,scramble);
-// }
