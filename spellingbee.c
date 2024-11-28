@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "inputs.h"
 #include <time.h>
+#include "spellingbee.h"
 
 /** main
  *

@@ -1,2 +1,2 @@
-spellingbee: spellingbee.c inputs.c outputs.c inputs.h outputs.h
-	gcc -o spellingbee spellingbee.c inputs.c outputs.c
+spellingbee: spellingbee.c interface.c letter_generation.c word_validation.c spellingbee.h
+	gcc -o spellingbee spellingbee.c interface.c letter_generation.c word_validation.c

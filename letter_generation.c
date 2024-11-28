@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "spellingbee.h"
 
 // Function to generate random letters
 void generate_letters(char *letter_array, int size) {

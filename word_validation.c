@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "spellingbee.h"
 
 /** wordvalidation: checks if word is valid and is made up of only letters in scramble
  *  input: user inputted string, character scramble string
