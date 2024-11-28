@@ -73,7 +73,7 @@ void test_word_validation() {
 }
 
 int test_game_logic() {
-    printf("\nTesting Game Logic function...");
+    printf("\nTesting Game Logic function...\n");
     int result; 
     char letter_array[] = "aurited";
     result = playGame(letter_array);
