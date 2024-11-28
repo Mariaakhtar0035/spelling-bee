@@ -4,17 +4,30 @@
 #include <string.h>
 #include "spellingbee.h"
 
-// Function to generate random letters
-void generate_letters(char *letter_array, int size) {
-    // Range for the random letters index
-    int min = 0, max = 24;
+#define MAX_LINES 7179
+#define MAX_LEN 20
 
-    // Create list of possible letters excluding S (Plural words are not allowed)
-    char letters[] = "ABCDEFGHIJKLMNOPQRTUVWXYZ";
 
-    for (int i = 0; i < size; i++) {
-        int rand_num = rand() % (max - min + 1) + min; 
-        letter_array[i] = letters[rand_num];         
+void generate_letters(char *letter_array) {
+    char data[MAX_LINES][MAX_LEN]; 
+
+    FILE *file = fopen("seven_letter_words.txt", "r");
+    if (file == NULL) {
+        printf("Error opening file.\n");
+        exit(1);
+    }
+
+    int line = 0;
+    while (line < MAX_LINES && fgets(data[line], MAX_LEN, file) != NULL) {
+        line++;
+    }
+    fclose(file);
+
+    if (line > 0) {
+        int rand_num = rand() % line; 
+        strcpy(letter_array, data[rand_num]);
     }
 
 }
+
+

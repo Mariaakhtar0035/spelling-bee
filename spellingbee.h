@@ -13,7 +13,7 @@ void help();
 int processArgs(int, char *);
 
 // Functions from letter_generation.c
-void generate_letters(char *, int);
+void generate_letters(char *);
 
 // Functions from word_validation.c
 int wordValidation(char [], char []);

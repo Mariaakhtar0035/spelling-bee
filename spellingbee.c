@@ -3,18 +3,17 @@
 #include <time.h>
 #include "spellingbee.h"
 
-/** main
- *
- */
-int main(int argc, char *argv) {
+#define MAX_LEN 20
 
-    // Seed the random number generator 
-    srand(time(NULL));
 
-    // Array to hold random letters
-    char *letter_array[5];
+int main(int argc, char *argv[]) {
 
-    generate_letters(letter_array, 5); 
+    srand(time(NULL)); // Seed the random number generator
+
+    char letter_array[MAX_LEN]; // Array to hold the random letters
+    generate_letters(letter_array);
+
+    printf("Random word: %s\n", letter_array); // for testing
     
     //processArgs(argc, argv);
     homeScreen();
