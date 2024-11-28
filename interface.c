@@ -22,7 +22,7 @@ void printBoard(char *letters, int *attempts, int *score) {
 char *getGuess() {
     printf("Make a guess: \n>>");
     char *guess;
-    scanf("%s" guess);
+    scanf("%s", guess);
     return guess; 
 }
 
@@ -30,9 +30,9 @@ char *getGuess() {
  *
  * Prints the game over interface. 
  */
-void gameOver() {
+void gameOver(int *score) {
     printf("GAME OVER!");
-    printf("Final Score: %d", score);
+    printf("Final Score: %d", *score);
 }
 
 /* homeScreen
@@ -49,6 +49,7 @@ int homeScreen(char *letter_array) {
     // Process input
     if (strcmp(input, "1") == 0) {
         //Play Game
+        playGame(letter_array);
     } 
     else if (strcmp(input, "2") == 0) {
         // High Scores
@@ -66,6 +67,7 @@ int homeScreen(char *letter_array) {
     }
     else {
         puts("Invalid input. Try again.");
+        homeScreen(letter_array);
     }
 }
 
@@ -104,9 +106,27 @@ void printRules() {
     char input[10];
     
     while(strcmp(input, "q") != 0) {
-        puts("These are the rules.");
-        puts("[q] QUIT");
+        puts("When the game begins, letters are displayed on the screen in the honeycomb graphic.");
+        puts("Try to make as many words as possible using ONLY the words provided.");
+        puts("To enter a word, type it in the dialog box and press enter.");
+        puts("All words MUST contain the center letter.");
+        puts("Score as many points as possible within your limited attempts.");
+        printf("\n [q] QUIT\n>>");
+        scanf("%s", input);
+    }
+   
+}
 
+/** highScores
+ *
+ * Print the high scores. 
+ */
+void highScores() {
+    char input[10];
+    
+    while(strcmp(input, "q") != 0) {
+        puts("Work in progress!");
+        printf("\n [q] QUIT\n>>");
         scanf("%s", input);
     }
    
@@ -120,9 +140,28 @@ void help() {
     char input[10];
     
     while(strcmp(input, "q") != 0) {
-        puts("This is help.");
+        puts("Usage: spellingbee [OPTIONS]");
+        puts("Play this word hunt game! Try to make as many words as possible with the letters given!");
+        puts("Can you find a word that uses all the letters provided?");
+
+        printf("\n\nNAVIGATING THE INTERFACE: \n");
+        puts("Select an option by entering a value within [ ] brackets.");
+        puts("Example: [1] PLAY GAME - Press 1 > Enter to start the game.");
         puts("[q] QUIT");
 
+        printf("\n\nOPTIONS: \n");
+        printf("\nOptions can be entered with the initial command ./spellingbee or in any dialog box during gameplay.");
+        printf("\n\t--help - Display this text. Press q to exit.");
+        printf("\n\t--rules - Display the rules of the game. Press q to exit.");
+        printf("\n\t--end - Quit the game.");
+
+        scanf("%s", input);
+
+        printf("\n\nEXAMPLE USAGE: \n");
+        puts("./spellingbee \t - launches the game homescreen");
+        puts("./spellingbee --rules \t - launches the game and displays the rules. ");
+
+        printf("\n\n[q] QUIT\n>>");
         scanf("%s", input);
     }
 }
