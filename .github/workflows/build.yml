@@ -33,7 +33,7 @@ jobs:
       - name: upload game logic coverage report 
         uses: actions/upload-artifact@v4 
         with:
-            name: Main Coverage Report 
+            name: Game logic Coverage Report 
             path: ./game_logic_coverage.txt
 
       - name: upload letter generation coverage report 
