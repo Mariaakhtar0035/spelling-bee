@@ -1,6 +1,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+#define LEADERBOARD_POSITIONS 5
+
 void printBoard();
 void *printLogo();
 void printHome();
@@ -23,3 +25,11 @@ int generate_letters(char *);
 
 // Functions from word_validation.c
 int wordValidation(char [], char []);
+
+//Functions from highscores.c
+FILE *getLeaderboard();
+void getScores(int [LEADERBOARD_POSITIONS]);
+int processScore(char *);
+int getHighScore();
+int getMinimumForLeaderboard();
+void printLeaderboard();

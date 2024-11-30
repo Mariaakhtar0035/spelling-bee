@@ -117,14 +117,13 @@ void printRules() {
  * Print the high scores. 
  */
 void highScores() {
-    char input[10];
+    char *input;
     
     while(strcmp(input, "q") != 0) {
-        puts("Work in progress!");
+        printLeaderboard();
         printf("\n [q] QUIT\n>>");
-        scanf("%s", input);
+        input = getInput();        
     }
-   
 }
 
 /** help()
