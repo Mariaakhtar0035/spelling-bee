@@ -1,17 +1,39 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
 #include <string.h>
+#include <unistd.h>                 // for sleep
+#include <pthread.h>                // for the timer to be enabled
 #include "spellingbee.h"
+
+// Description: Thread for the timer
+int COUNTDOWN_END = 0;
+void *timerThread(void* arg) {
+    int countdown = 20;
+    while (countdown > 0) {
+        printf("\rTime remaining: %d seconds", countdown);
+        fflush(stdout);
+        sleep(1);  // Sleep for 1 second
+        countdown--;  // Decrease time
+    }
+
+    printf("\rTime's up!\n");
+    COUNTDOWN_END = 1;  // Set flag to signal countdown completion
+    return NULL;
+}
 
 // Description: User plays game with counter until game ends.
 int playGame(char *letter_array) {
+    pthread_t thread_id;
+    pthread_create(&thread_id, NULL, timerThread, NULL);
+
+
     int attempts = 10;
     int numWords = 0;
     int score = 0;
     char **allGuesses = malloc(sizeof(char *));
 
-    while(attempts > 0) {     
+    //while(attempts > 0) {  
+    while(!COUNTDOWN_END && attempts > 0) {  
         printBoard(letter_array, &attempts, &score);
         char *word;
         word = getGuess();
@@ -40,8 +62,10 @@ int playGame(char *letter_array) {
             }
             attempts --;
         }
+        sleep(1);
     }
     gameOver(&score);
+    pthread_join(thread_id, NULL);  // Wait for the timer thread to finish
     return EXIT_SUCCESS;
 }
 

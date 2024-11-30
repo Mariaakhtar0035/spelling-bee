@@ -9,7 +9,7 @@
  * Get a guess from the user and return it as a char pointer
  */
 char *getGuess() {
-    printf("Enter a word: \n>>");
+    printf("\nEnter a word: \n>>");
     char *guess = malloc(100 * sizeof(char));
     if (scanf("%s", guess) != 1) {
         printf("\ngoodbye :)\n");
