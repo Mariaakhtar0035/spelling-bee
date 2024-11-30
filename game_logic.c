@@ -38,8 +38,14 @@ int playGame(char *letter_array) {
 
         printBoard(letter_array, &attempts, &score);
         char *word = getGuess();
+        if(word == NULL) {
+            printf("The input is NULL. \n");
+            return 0;
+        }
         int flagResult = checkForFlags(word);
-  
+        if (flagResult == 0) { // If a flag was triggered, skip further processing
+            free(word);
+        }
         if (checkRepInput(word, numWords, allGuesses) == 1) {               // checking if repeated input
             printf("\033[38;2;255;165;0mYou already inputted this word.\033[0m \n\n");
         }
@@ -70,15 +76,23 @@ int playGame(char *letter_array) {
 
 // Description: checking if --help or --rules raised
 int checkForFlags(char *word) {
-    if (strcmp(word, "--help") == 0) {
+    if (word == NULL) {
+        printf("Error: Received NULL word in checkForFlags\n");
+        return 1;
+    }
+    if (word == "--help") {
+        printf("Help flag detected.\n");
         help();
         return 0;
     }
-    else if(strcmp(word, "--rules") == 0) {
+
+    if (word == "--rules") {
+        printf("Rules flag detected.\n");
         printRules();
         return 0;
     }
-    return 0;           // if no flags raised
+
+    return 1;
 }
 
 // Description: to iterate through the word to see if it is all chars (using ASCII)
