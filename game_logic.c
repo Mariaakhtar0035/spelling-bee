@@ -61,7 +61,6 @@ int playGame(char *letter_array) {
                 score += valid * 5;                         // note that valid returns the length of the word
                 printf("\033[33mGood guess\n\n\033[0m");
             }
-            free(word);
             attempts ++;
         }
         sleep(1);
