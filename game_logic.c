@@ -22,6 +22,9 @@ int playGame(char *letter_array) {
         if (checkRepInput(word, numWords, allGuesses) == 1) {               // checking if repeated input
             printf("You already inputted this word. \n\n");
         }
+        else if (notStringInput(word) == 1) {
+            printf("It seems there was a typo! Please check and try again. \n");
+        }
         else{
             // adding the word to array
             addGuess(word, numWords, &allGuesses);
@@ -42,6 +45,7 @@ int playGame(char *letter_array) {
     return EXIT_SUCCESS;
 }
 
+// Description: checking if --help or --rules raised
 int checkForFlags(char *word) {
     if (strcmp(word, "--help") == 0) {
         help();
@@ -54,6 +58,18 @@ int checkForFlags(char *word) {
     return 0;           // if no flags raised
 }
 
+// Description: to iterate through the word to see if it is all chars (using ASCII)
+int notStringInput(char word[]) {
+    int notString = 0;                      // means it is a string
+    for(int i = 0; word[i] != '\0'; i ++) {
+        if (!((word[i] >= 'A' && word[i] <= 'Z') || (word[i] >= 'a' && word[i] <= 'z'))) {
+            notString = 1;
+        }
+    }
+    return notString;
+}
+
+// Description: adding guess to the word bank of all guesses if all checks passed
 void addGuess(char *word, int numWords, char ***arr) {
      // Reallocate memory for the array of guesses
     *arr = realloc(*arr, (numWords + 1) * sizeof(char *));
@@ -71,6 +87,7 @@ void addGuess(char *word, int numWords, char ***arr) {
     strcpy((*arr)[numWords], word);
 }
 
+// Description: checking with the array with all the past words inputted to see if user repeated their answer
 int checkRepInput(char *word, int numWords, char **arr) {
     for(int i = 0; i < numWords; i ++) {
         if(strcmp(arr[i], word) == 0) {

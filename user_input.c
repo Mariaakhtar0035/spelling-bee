@@ -18,6 +18,7 @@ char *getGuess() {
     return guess; 
 }
 
+// Description: user input at the menu screen
 char *getInput() {
     printf(">>");
     char *guess = malloc(100 * sizeof(char));

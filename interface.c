@@ -11,7 +11,7 @@
  */
 void printBoard(char *letters, int *attempts, int *score) {
     printf("S P E L L I N G   B E E");
-    printf("\t\t\nTries Remaining: %d\t Score: %d\n\n", *attempts, *score);
+    printf("\t\t\nTries Remaining: %d\t Total Score: %d\n\n", *attempts, *score);
     printf("    __\n __/%c \\__\n/%c \\__/%c \\\n\\__/%c \\__/\n/%c \\__/%c \\\n\\__/%c \\__/\n   \\__/\n",
     letters[0], letters[1], letters[3], letters[2], letters[4], letters[5], letters[6]);
 }
