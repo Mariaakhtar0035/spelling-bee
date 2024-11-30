@@ -20,10 +20,10 @@ int playGame(char *letter_array) {
         int flagResult = checkForFlags(word);
     
         if (checkRepInput(word, numWords, allGuesses) == 1) {               // checking if repeated input
-            printf("You already inputted this word. \n\n");
+            printf("\033[38;2;255;165;0mYou already inputted this word.\033[0m \n\n");
         }
         else if (notStringInput(word) == 1) {
-            printf("It seems there was a typo! Please check and try again. \n");
+            printf("\033[38;2;255;165;0mIt seems there was a typo! Please check and try again.\033[0m \n\n");
         }
         else{
             // adding the word to array
@@ -32,11 +32,11 @@ int playGame(char *letter_array) {
 
             int valid = wordValidation(word, letter_array);
             if(valid == 0) {
-                printf("Not a valid guess :(\n\n");
+                printf("\033[31mNot a valid guess :(\033[0m\n\n");
             }
             else {
-                score += valid * 5;
-                printf("Good guess!\n\n");
+                score += valid * 5;                         // note that valid returns the length of the word
+                printf("\033[33mGood guess\n\n\033[0m");
             }
             attempts --;
         }
