@@ -38,10 +38,8 @@ int playGame(char *letter_array) {
 
         printBoard(letter_array, &attempts, &score);
         char *word = getGuess();
-
-        // checking if input is --help, --rules
         int flagResult = checkForFlags(word);
-    
+  
         if (checkRepInput(word, numWords, allGuesses) == 1) {               // checking if repeated input
             printf("\033[38;2;255;165;0mYou already inputted this word.\033[0m \n\n");
         }
@@ -107,6 +105,7 @@ void addGuess(char *word, int numWords, char ***arr) {
     (*arr)[numWords] = malloc(strlen(word) + 1);
     // if ((*arr)[numWords] == NULL) {
     //     fprintf(stderr, "Memory allocation failed for word.\n");
+    //     free(*arr);
     //     exit(EXIT_FAILURE);
     // }
     strcpy((*arr)[numWords], word);
