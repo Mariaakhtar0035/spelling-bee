@@ -11,9 +11,10 @@
  */
 void printBoard(char *letters, int *attempts, int *score) {
     printf("S P E L L I N G   B E E");
-    printf("\t\t\nNumber of Words: %d\t Total Score: %d\n\n", *attempts, *score);
+    printf("\t\t\nNumber of Words: %d\t Total Score: %d\t Best: %d\n\n", *attempts, *score, getHighScore());
     printf("    __\n __/%c \\__\n/%c \\__/%c \\\n\\__/%c \\__/\n/%c \\__/%c \\\n\\__/%c \\__/\n   \\__/\n",
     letters[0], letters[1], letters[3], letters[2], letters[4], letters[5], letters[6]);
+    printf("\t\t\nTries Remaining: %d\n", *attempts);
 }
 
 /** gameOver
@@ -23,6 +24,17 @@ void printBoard(char *letters, int *attempts, int *score) {
 void gameOver(int *score) {
     printf("GAME OVER!");
     printf("\tFinal Score: %d\n", *score);
+
+    // Check if this score makes the leaderboard.
+    if (*score > getMinimumForLeaderboard()) {
+        printf("NEW HIGH SCORE!!!\n");
+
+        // Add this score and user initials to the leaderboard.
+        printf("Enter your initials:\n>>");
+        char *initials;
+        initials = getInput();
+        addHighScore(initials, *score);
+    }
 }
 
 /* homeScreen
@@ -33,7 +45,7 @@ int homeScreen(char *letter_array) {
     printHome();
     
     char *input;
-        input = getInput();
+    input = getInput();
 
     // Process input
     if (strcmp(input, "1") == 0) {
