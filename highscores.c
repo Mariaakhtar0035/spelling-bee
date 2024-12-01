@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <stdbool.h>
 #include <string.h>
 #include "spellingbee.h"
 
@@ -26,6 +27,7 @@ void getScores(int scores[LEADERBOARD_POSITIONS]) {
         currentScore = processScore(line);
         scores[i] = currentScore;
     }
+    fclose(leaderboard_file);
 }
 
 /** processScore
@@ -43,6 +45,36 @@ int processScore(char *line) {
         }
     }
     return atoi(start); 
+}
+
+/** getInitials
+ *
+ * Return a character array with the user's initials.
+ */
+void getInitials(char **initials) {
+    FILE *leaderboard_file = getLeaderboard();
+    char line[50];
+
+    for (int i = 0; fgets(line, sizeof(line), leaderboard_file) != NULL; i++) {
+        processInitial(line);
+        initials[i] = line;
+    }
+    fclose(leaderboard_file);
+}
+
+/** processInitial
+ *
+ * Trims a line from the leaderboard file to contain just the initial.
+ * Trims by placing the null character where the initial ends. 
+ */
+void processInitial(char *line) {
+    char *start;
+    for (start = line; start < line + strlen(line); start++) {
+        if (*start == ' ') {
+            *start = '\0';
+            break;
+        }
+    }
 }
 
 /** getHighScore
@@ -78,8 +110,32 @@ void printLeaderboard() {
         printf("#%d - ", place);
         printf("%s", line);
     }
+    fclose(leaderboard_file);
+}
 
-    // For testing. Can we get integer forms of the highest and lowest scores?
-    printf("\nHIGHEST %d", getHighScore());
-    printf("\nLOWEST %d", getMinimumForLeaderboard());
+/** addHighScore
+ *
+ * Add a new high score to the leaderboard.
+ */
+void addHighScore(char *initials, int score) {
+    FILE *new_leaderboard = fopen("leaderboard.txt", "w");    
+
+    bool written = false;
+    int leaderboard_scores[LEADERBOARD_POSITIONS];
+    getScores(leaderboard_scores);
+    char **leaderboard_initials;
+    getInitials(leaderboard_initials);
+
+    for (int i = 0; i < LEADERBOARD_POSITIONS; i++) {
+        if (score > leaderboard_scores[i] && written == false) {
+            written = true;
+            fprintf(new_leaderboard, "%s %d\n", initials, score);
+            fprintf(new_leaderboard, "%s %d\n", leaderboard_initials[i], leaderboard_scores[i]);
+            i++; // Account for the additional line that was printed.
+        }
+        else {
+            fprintf(new_leaderboard, "%s %d\n", leaderboard_initials[i], leaderboard_scores[i]);
+        } 
+    }
+    fclose(new_leaderboard);
 }

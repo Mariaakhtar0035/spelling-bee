@@ -3,6 +3,7 @@
 
 #define LEADERBOARD_POSITIONS 5
 
+// Functions from interface.c
 void printBoard();
 void *printLogo();
 void printHome();
@@ -30,6 +31,9 @@ int wordValidation(char [], char []);
 FILE *getLeaderboard();
 void getScores(int [LEADERBOARD_POSITIONS]);
 int processScore(char *);
+void getInitials(char **);
+void processInitial(char *);
 int getHighScore();
 int getMinimumForLeaderboard();
 void printLeaderboard();
+void addHighScore(char *, int);
