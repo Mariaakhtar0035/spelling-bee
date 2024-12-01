@@ -16,10 +16,12 @@ char *getGuess();
 char *getInput();
 
 // Functions from spellingbee.c
+void *timerThread(void* args);
 int playGame(char *);
 int checkForFlags(char *);
 int checkRepInput(char *, int, char **);
 void addGuess(char *, int, char ***);
+int notStringInput(char []);
 
 // Functions from letter_generation.c
 int generate_letters(char *);

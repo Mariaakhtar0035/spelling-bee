@@ -94,6 +94,12 @@ char *getGuess() {
         "raid", "tire", "tire", "rude", "d", 
         "vd", "--help", "q", "--rules", "q", "hi", "hey", "hello", "goodbye"
     };
+
+    if (callCount >= 14) {
+        printf("No more guesses available\n");
+        exit(EXIT_FAILURE);
+    }
+
     return mockGuesses[callCount++];
 }
 
