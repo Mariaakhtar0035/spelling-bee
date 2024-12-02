@@ -11,10 +11,9 @@
  */
 void printBoard(char *letters, int *attempts, int *score) {
     printf("S P E L L I N G   B E E");
-    printf("\t\t\nNumber of Words: %d\t Total Score: %d\t Best: %d\n\n", *attempts, *score, getHighScore());
+    printf("\t\t\nNumber of Words: %d\t Total Score: %d\t Best: %d\n\n", *attempts, *score, getHighScore(LEADERBOARD_FILEPATH));
     printf("    __\n __/%c \\__\n/%c \\__/%c \\\n\\__/%c \\__/\n/%c \\__/%c \\\n\\__/%c \\__/\n   \\__/\n",
     letters[0], letters[1], letters[3], letters[2], letters[4], letters[5], letters[6]);
-    printf("\t\t\nTries Remaining: %d\n", *attempts);
 }
 
 /** gameOver
@@ -26,14 +25,14 @@ void gameOver(int *score) {
     printf("\tFinal Score: %d\n", *score);
 
     // Check if this score makes the leaderboard.
-    if (*score > getMinimumForLeaderboard()) {
+    if (*score > getMinimumForLeaderboard(LEADERBOARD_FILEPATH)) {
         printf("NEW HIGH SCORE!!!\n");
 
         // Add this score and user initials to the leaderboard.
         printf("Enter your initials:\n>>");
         char *initials;
         initials = getInput();
-        addHighScore(initials, *score);
+        addHighScore(initials, *score, LEADERBOARD_FILEPATH);
     }
 }
 
@@ -132,7 +131,7 @@ void highScores() {
     char *input;
     
     while(strcmp(input, "q") != 0) {
-        printLeaderboard();
+        printLeaderboard(LEADERBOARD_FILEPATH);
         printf("\n [q] QUIT\n>>");
         input = getInput();        
     }

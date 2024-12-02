@@ -2,6 +2,8 @@
 #include <stdio.h>
 
 #define LEADERBOARD_POSITIONS 5
+#define INITIALS_MAXLEN 3
+#define LEADERBOARD_FILEPATH "leaderboard.txt"
 
 // Functions from interface.c
 void printBoard();
@@ -15,7 +17,7 @@ void gameOver(int *);
 char *getGuess();
 char *getInput();
 
-// Functions from spellingbee.c
+// Functions from game_logic.c
 void *timerThread(void* args);
 int playGame(char *);
 int checkForFlags(char *);
@@ -30,12 +32,12 @@ int generate_letters(char *);
 int wordValidation(char [], char []);
 
 //Functions from highscores.c
-FILE *getLeaderboard();
-void getScores(int [LEADERBOARD_POSITIONS]);
-int processScore(char *);
-void getInitials(char **);
+FILE *getLeaderboard(char *);
+void getScores(int [LEADERBOARD_POSITIONS], char *);
+int processScore(char [LEADERBOARD_POSITIONS]);
+void getInitials(char [LEADERBOARD_POSITIONS][INITIALS_MAXLEN], char *);
 void processInitial(char *);
-int getHighScore();
-int getMinimumForLeaderboard();
-void printLeaderboard();
-void addHighScore(char *, int);
+int getHighScore(char *);
+int getMinimumForLeaderboard(char *);
+int printLeaderboard(char *);
+void addHighScore(char *, int, char *);

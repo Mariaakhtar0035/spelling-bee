@@ -6,7 +6,7 @@
 #include "spellingbee.h"
 
 // Description: Thread for the timer
-int countdown = 20;
+int countdown = 60;
 
 void *timerThread(void* arg) {
     while (countdown > 0) {
@@ -18,6 +18,7 @@ void *timerThread(void* arg) {
 
 // Description: User plays game with counter until game ends.
 int playGame(char *letter_array) {
+    countdown = 60;
     pthread_t timerThread_id;                                        // for the timer threa
     pthread_create(&timerThread_id, NULL, timerThread, NULL);
 
