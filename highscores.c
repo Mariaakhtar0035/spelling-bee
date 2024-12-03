@@ -128,14 +128,14 @@ void addHighScore(char *initials, int score, char *filepath) {
     FILE *new_leaderboard = fopen(filepath, "w"); //Open for writing
 
     // Iterate through scores and initials arrays.
-    for (int i = 0; i < LEADERBOARD_POSITIONS - 1; i++) {
+    for (int i = 0; i < LEADERBOARD_POSITIONS; i++) {
         // If this score is greater than the current score in the leaderboard, write it in.
         if (score > leaderboard_scores[i] && written == false) {
             written = true; // Prevent repeats.
             fprintf(new_leaderboard, "%s %d\n", initials, score);
             i--; // We still need to write the original score at this index in after. Shift by 1.
         }
-        else {
+        else if (i < LEADERBOARD_POSITIONS-1) {
             // Write in a previous score.
             fprintf(new_leaderboard, "%c%c%c %d\n", leaderboard_initials[i][0], leaderboard_initials[i][1], leaderboard_initials[i][2], leaderboard_scores[i]);
         } 
