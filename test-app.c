@@ -213,7 +213,7 @@ int main() {
 
     test_generate_letters(); 
     test_word_validation();
-        test_highscores();
+    test_highscores();
     test_game_logic();
     test_interface();
 
