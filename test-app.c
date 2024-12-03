@@ -155,6 +155,14 @@ int test_char_array_output(int tc, char expected[LEADERBOARD_POSITIONS][INITIALS
     return 0;
 }
 
+void rewrite_test_leaderboard(char initials[LEADERBOARD_POSITIONS][INITIALS_MAXLEN], int scores[LEADERBOARD_POSITIONS]) {
+    FILE *leaderboard = fopen(TEST_LEADERBOARD_FILEPATH, "w"); //Open for writing
+    for (int i = 0; i < LEADERBOARD_POSITIONS; i++) {
+        fprintf(leaderboard, "%c%c%c %d\n", initials[i][0], initials[i][1], initials[i][2], scores[i]);
+    }
+    fclose(leaderboard);
+}
+
 /**
  * Test script for functions in highscores.c
  */
@@ -165,7 +173,10 @@ void test_highscores() {
     char altered_initials[LEADERBOARD_POSITIONS][INITIALS_MAXLEN];
     int altered_scores[LEADERBOARD_POSITIONS];
 
-    
+    char expected_initials[LEADERBOARD_POSITIONS][INITIALS_MAXLEN] = {"ROS", "AKS", "MAR", "SUZ", "MAR"};
+    int expected_scores[LEADERBOARD_POSITIONS] = {100, 90, 80, 75, 60};
+    rewrite_test_leaderboard(expected_initials, expected_scores);
+
     printf("\nTesting printBoard:");
     result = printLeaderboard(TEST_LEADERBOARD_FILEPATH);
     check_pass(result, 8);
@@ -181,12 +192,10 @@ void test_highscores() {
     test_int_output(10, expected_minimum, result);
 
     printf("\n\nTesting getScores:");
-    int expected_scores[LEADERBOARD_POSITIONS] = {100, 90, 80, 75, 60};
     getScores(scores, TEST_LEADERBOARD_FILEPATH);
     test_int_array_output(11, expected_scores, scores);
 
     printf("\n\nTesting getInitials:");
-    char expected_initials[LEADERBOARD_POSITIONS][INITIALS_MAXLEN] = {"ROS", "AKS", "MAR", "SUZ", "MAR"};
     getInitials(initials, TEST_LEADERBOARD_FILEPATH);
     test_char_array_output(12, expected_initials, initials);
 
@@ -213,7 +222,7 @@ int main() {
 
     test_generate_letters(); 
     test_word_validation();
-        test_highscores();
+    test_highscores();
     test_game_logic();
     test_interface();
 
