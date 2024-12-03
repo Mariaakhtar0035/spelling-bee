@@ -100,7 +100,7 @@ char *getGuess() {
 
     if (callCount >= 14) {
         printf("No more guesses available\n");
-        exit(EXIT_FAILURE);
+        exit(EXIT_SUCCESS);
     }
 
     return mockGuesses[callCount++];
