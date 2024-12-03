@@ -57,17 +57,13 @@ int homeScreen(char *letter_array) {
         highScores();
         homeScreen(letter_array);
     }
-    else if (strcmp(input, "3") == 0) {
+    else if (strcmp(input, "3") == 0 || strcmp(input, "--help") == 0) {
         // Read Rules
         printRules();    
         homeScreen(letter_array);    
     }
     else if (strcmp(input, "4") == 0) {
         // Quit
-    }
-    else if (strcmp(input, "--help") == 0) {
-        // Help
-        help();        
     }
     else {
         puts("Invalid input. Try again.");
@@ -83,7 +79,7 @@ void printHome() {
     printLogo();
     printf("\n[1] PLAY GAME\n");
     printf("[2] HIGH SCORES\n");
-    printf("[3] READ RULES\n");
+    printf("[3] HELP + RULES\n");
     printf("[4] QUIT\n");
 }
 
@@ -110,12 +106,30 @@ void printRules() {
     char *word;
 
     while(strcmp(word, "q") != 0) {
+        puts("Usage: ./spellingbee");
+        puts("Play this word hunt game inspired by the New York Times' Spelling Bee!");
+        puts("Try to make as many words as possible with the letters given!");
+        puts("Can you find a word that uses all the letters provided?");
 
-        puts("When the game begins, letters are displayed on the screen in the honeycomb graphic.");
-        puts("Try to make as many words as possible using ONLY the words provided.");
-        puts("To enter a word, type it in the dialog box and press enter.");
-        puts("All words MUST contain the center letter.");
-        puts("Score as many points as possible within your limited attempts.");
+        printf("\n\nRULES: \n");
+        puts(" - When the game begins, seven letters are displayed on the screen in the honeycomb-like grid..");
+        puts(" - Try to make as many words as possible using ONLY the letters provided.");
+        puts(" - To enter a word, type it in the dialog box and press enter.");
+        puts(" - Words must be four letters in length or longer.");
+        puts(" - It is okay to use any letter more than once. As long as the letter appears in the grid.");
+        puts(" - All words MUST contain the letter in the center of the honeycomb.");
+        puts(" - Score as many points as possible within the 60 second time limit.");
+
+        printf("\n\nNAVIGATING THE INTERFACE: \n");
+        puts("Select an option by entering a value within [ ] brackets.");
+        puts("Example: [1] PLAY GAME - Press 1 > Enter to start the game.");
+        puts("Example: [2] HIGH SCORES - Press 2 > Enter to view the top 5 scores on the leaderboard.");
+        puts("Example: [3] HELP - Press 3 > Enter to view this help interface.");
+        puts("Example: [4] QUIT - Press 4 > Enter to exit the game.");
+
+        printf("\n\nEXAMPLE USAGE: \n");
+        puts("./spellingbee \t - launches the game homescreen");
+
         printf("\n [q] QUIT\n>>");
         
         word = getInput();
@@ -144,7 +158,7 @@ void highScores() {
 void help() {
     char *word;
     while(strcmp(word, "q") != 0) {
-        puts("Usage: spellingbee [OPTIONS]");
+        puts("Usage: spellingbee");
         puts("Play this word hunt game! Try to make as many words as possible with the letters given!");
         puts("Can you find a word that uses all the letters provided?");
 
@@ -161,7 +175,6 @@ void help() {
 
         printf("\n\nEXAMPLE USAGE: \n");
         puts("./spellingbee \t - launches the game homescreen");
-        puts("./spellingbee --rules \t - launches the game and displays the rules. ");
 
         printf("\n\n[q] QUIT\n>>");
 
