@@ -50,7 +50,7 @@ int homeScreen(char *letter_array) {
     if (strcmp(input, "1") == 0) {
         //Play Game
         playGame(letter_array);
-        homeScreen(letter_array);
+        //homeScreen(letter_array);
     } 
     else if (strcmp(input, "2") == 0) {
         // High Scores
