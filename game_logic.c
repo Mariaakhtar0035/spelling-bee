@@ -44,9 +44,7 @@ int playGame(char *letter_array) {
             return 0;
         }
         int flagResult = checkForFlags(word);
-        if (flagResult == 0) { // If a flag was triggered, skip further processing
-            free(word);
-        }
+    
         if (checkRepInput(word, numWords, allGuesses) == 1) {               // checking if repeated input
             printf("\033[38;2;255;165;0mYou already inputted this word.\033[0m \n\n");
         }
@@ -72,7 +70,8 @@ int playGame(char *letter_array) {
     }
     pthread_join(timerThread_id, NULL);
     gameOver(&score);
-    return EXIT_SUCCESS;
+    generate_letters(letter_array);
+    return homeScreen(letter_array);
 }
 
 // Description: checking if --help or --rules raised
