@@ -18,13 +18,6 @@ int wordValidation(char input[], char scramble[]){
     int valid = 0;
     int minlen = 4;
 
-    //print statements for testing - delete later
-    //printf("%d\n", ilen);
-    //printf("%d\n", slen);
-
-    //printf("%s\n", input);
-    //printf("%s\n", scramble);
-
     if (ilen < minlen){
         return 0;
     }
@@ -45,9 +38,9 @@ int wordValidation(char input[], char scramble[]){
 
     //dictionary check
     FILE *dict_file = fopen("./valid_words.txt", "r");
-    // if (dict_file == NULL){ 
-    //     return EXIT_FAILURE;                                                      
-    // }
+    if (dict_file == NULL){ 
+        return EXIT_FAILURE;                                                      
+    }
 
     char word[1000];
     while (fgets(word, sizeof(word), dict_file) != NULL) {
@@ -60,12 +53,6 @@ int wordValidation(char input[], char scramble[]){
 
     //if all checks passed, return ilen
     if (valid == 1){
-        //printf("match found!"); //just for testing
         return ilen;
     }
-
-    // else{
-    //     //printf("word not in dictionary!");
-    //     return 0;
-    // }
 }

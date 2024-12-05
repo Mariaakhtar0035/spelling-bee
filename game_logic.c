@@ -36,10 +36,10 @@ int playGame(char *letter_array) {
 
         printBoard(letter_array, &attempts, &score);
         char *word = getGuess();
-        // if(word == NULL) {
-        //     printf("The input is NULL. \n");
-        //     return 0;
-        // }
+        if(word == NULL) {
+            printf("The input is NULL. \n");
+            return 0;
+        }
     
         if (checkRepInput(word, numWords, allGuesses) == 1) {               // checking if repeated input
             printf("\033[38;2;255;165;0mYou already inputted this word.\033[0m \n\n");
@@ -85,18 +85,18 @@ int notStringInput(char word[]) {
 void addGuess(char *word, int numWords, char ***arr) {
      // Reallocate memory for the array of guesses
     *arr = realloc(*arr, (numWords + 1) * sizeof(char *));
-    // if (*arr == NULL) {
-    //     fprintf(stderr, "Memory allocation failed.\n");
-    //     exit(EXIT_FAILURE);
-    // }
+    if (*arr == NULL) {
+        fprintf(stderr, "Memory allocation failed.\n");
+        exit(EXIT_FAILURE);
+    }
 
     // Allocate memory for the new word and copy it
     (*arr)[numWords] = malloc(strlen(word) + 1);
-    // if ((*arr)[numWords] == NULL) {
-    //     fprintf(stderr, "Memory allocation failed for word.\n");
-    //     free(*arr);
-    //     exit(EXIT_FAILURE);
-    // }
+    if ((*arr)[numWords] == NULL) {
+        fprintf(stderr, "Memory allocation failed for word.\n");
+        free(*arr);
+        exit(EXIT_FAILURE);
+    }
     strcpy((*arr)[numWords], word);
 }
 

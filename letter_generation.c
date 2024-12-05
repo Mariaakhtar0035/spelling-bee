@@ -23,10 +23,10 @@ int generate_letters(char *letter_array) {
     char data[MAX_LINES][MAX_LEN]; 
 
     FILE *file = fopen("seven_letter_words.txt", "r");
-    // if (file == NULL) {
-    //     printf("Error opening file.\n");
-    //     exit(1);
-    // }
+    if (file == NULL) {
+        printf("Error opening file.\n");
+        exit(1);
+    }
 
     // Read each line from the file until the maximum number of lines or EOF is reached
     int line = 0;
