@@ -8,6 +8,11 @@
 #define TEST_LEADERBOARD_FILEPATH "test_leaderboard.txt"
 #define TEST_ALTERED_LEADERBOARD_FILEPATH "test_altered_leaderboard.txt"
 
+
+/* check_pass
+ *
+ * Prints whether the test case passed or failed.
+ */
 int check_pass(int result, int number) {
     if (result == 1) {
         printf("\nTest Case #%d Failed\n", number);
@@ -15,9 +20,12 @@ int check_pass(int result, int number) {
     else {
         printf("\nTest Case #%d Passed\n", number);
     }
-
 }
 
+/* test_generate_letters
+ *
+ * Tests the `generate_letters` function to ensure it generates valid output.
+ */
 int test_generate_letters() {
 
     printf("\nTesting Generate Letters function...");
@@ -29,6 +37,10 @@ int test_generate_letters() {
     check_pass(result, 1);
 }
 
+/* test_word_validation
+ *
+ * Tests the `wordValidation` function using various edge cases.
+ */
 void test_word_validation() {
     char scramble[] = "aurited"; // Example scramble
     char validWord[] = "diet";   // Example valid word
@@ -38,7 +50,6 @@ void test_word_validation() {
     char noCenter[] = "read";    // Word missing the center letter ('i')
     char wrongLetters[] = "cool"; // Valid word but doesn't include letters in scramble
     char dictionaryWord[] = "bed"; // Word present in valid_words.txt (must match an entry)
-
 
     int result;
 
@@ -71,10 +82,12 @@ void test_word_validation() {
     // Test a word in the dictionary but not valid 
     result = wordValidation(dictionaryWord, scramble);
     check_pass(result, 7);
-
-    
 }
 
+/* test_game_logic
+ *
+ * Tests the `playGame` function to ensure game logic works as intended.
+ */
 int test_game_logic() {
     printf("\nTesting Game Logic function...\n");
     int result; 
@@ -83,6 +96,10 @@ int test_game_logic() {
     check_pass(result, 1);
 }
 
+/* test_interface
+ *
+ * Tests the home screen interface function.
+ */
 int test_interface() {
     printf("\nTesting Interface...\n");
     int result; 
@@ -91,6 +108,10 @@ int test_interface() {
     check_pass(result, 1);
     }
 
+/* getGuess
+ *
+ * Mock function to simulate user guesses for testing.
+ */
 char *getGuess() {
     static int callCount = 0;
     char *mockGuesses[] = {
@@ -106,6 +127,10 @@ char *getGuess() {
     return mockGuesses[callCount++];
 }
 
+/* getInput
+ *
+ * Mock function to simulate user input for testing.
+ */
 char *getInput() {
     static int callCount = 0;
     char *mockInputs[] = {
@@ -218,6 +243,10 @@ void test_highscores() {
     printf("\n");
 }
 
+/* Main function
+ *
+ * Executes all test cases.
+ */
 int main() {
 
     test_generate_letters(); 
