@@ -7,7 +7,7 @@ The **Spelling Bee Game** is a console-based word game inspired by the NYT's Spe
 ## Rules
 - **1**. Each word must be at least 4 letters long.
 - **2**. Every word must include the center letter.
-- **3**. Play through a set number of rounds or until a target score is achieved.
+- **3**. The game has a 1-minute timer. Try to score as high as possible before time runs out.
 - **4**. Words can be formed by combining the letters in any order.
 - **5**. You can use any of the seven letters multiple times, as long as they appear in the puzzle grid.
 - **6**. Each valid word earns you points based on its length.
@@ -35,7 +35,7 @@ Select an option by entering the corresponding number (e.g., type `1` to start t
 4. **Earn Points**:
    - Correct spelling: Gain points based on the word’s length.
 5. **End of Game**:
-   - After all rounds are completed, view your score and the leaderboard.
+   - View your score and the leaderboard once the timer ends.
 
 ---
 
