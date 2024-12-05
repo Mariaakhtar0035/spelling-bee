@@ -13,8 +13,6 @@ int main(int argc, char *argv[]) {
 
     char letter_array[MAX_LEN]; // Array to hold the random letters
     generate_letters(letter_array);
-
-    printf("Random word: %s\n", letter_array); // for testing
     
     homeScreen(letter_array);
 

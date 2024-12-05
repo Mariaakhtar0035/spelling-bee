@@ -4,7 +4,6 @@
 #include <string.h>
 #include "spellingbee.h"
 
-#define MAX_LINES 7179
 #define MAX_LEN 20
 
 
@@ -18,35 +17,67 @@
  *
  * Return:
  * - 0 if a valid seven-letter word was successfully stored in letter_array
+ * - 1 if an error occurred
  */
 int generate_letters(char *letter_array) {
-    char data[MAX_LINES][MAX_LEN]; 
-
     FILE *file = fopen("seven_letter_words.txt", "r");
     if (file == NULL) {
         printf("Error opening file.\n");
-        exit(1);
+        return 1;
     }
 
-    // Read each line from the file until the maximum number of lines or EOF is reached
+    // Count the number of lines in the file
+    int line_count = 0;
+    char temp[MAX_LEN];
+    while (fgets(temp, MAX_LEN, file) != NULL) {
+        line_count++;
+    }
+
+    // Rewind the file to read the lines again
+    rewind(file);
+
+    // Allocate memory to store the words
+    char **data = malloc(line_count * sizeof(char *));
+    if (data == NULL) {
+        printf("Memory allocation failed.\n");
+        fclose(file);
+        return 1;
+    }
+
+    // Read each line into the data array
     int line = 0;
-    while (line < MAX_LINES && fgets(data[line], MAX_LEN, file) != NULL) {
-      data[line][strcspn(data[line], "\n")] = '\0';
+    while (line < line_count && fgets(temp, MAX_LEN, file) != NULL) {
+        temp[strcspn(temp, "\n")] = '\0'; // Remove newline character
+        data[line] = malloc((strlen(temp) + 1) * sizeof(char));
+        if (data[line] == NULL) {
+            printf("Memory allocation failed.\n");
+            fclose(file);
+            return 1;
+        }
+        strcpy(data[line], temp);
         line++;
     }
     fclose(file);
 
     // Select a random line index and copy the word to letter_array
-    if (line > 0) {
-        int rand_num = rand() % line; 
+    if (line_count > 0) {
+        int rand_num = rand() % line_count;
         strcpy(letter_array, data[rand_num]);
     }
 
+    // Free allocated memory
+    for (int i = 0; i < line_count; i++) {
+        free(data[i]);
+    }
+    free(data);
+
     // Verify that the selected word is exactly 7 letters long
     if (strlen(letter_array) == 7) {
-        return 0; 
-    } 
+        return 0;
+    }
 
+    printf("Error: No valid 7-letter word found.\n");
+    return 1;
 }
 
 
